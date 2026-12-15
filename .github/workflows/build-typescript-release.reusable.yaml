@@ -2,9 +2,6 @@ name: BAML Release - Build Typescript
 
 on:
   workflow_call: {}
-  push:
-    branches:
-      - sam/win-arm64-ts
 
 concurrency:
   # suffix is important to prevent a concurrency deadlock with the calling workflow

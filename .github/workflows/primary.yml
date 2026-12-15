@@ -11,10 +11,6 @@ on:
       - "typescript/**"
     branches:
       - canary
-  # need to run this periodically on the default branch to populate the build cache
-  schedule:
-    # daily at 2am PST
-    - cron: 0 10 * * *
   merge_group:
     types: [checks_requested]
   workflow_dispatch: {}
@@ -36,13 +32,11 @@ env:
 
 jobs:
   # Determine if runtime-related files have changed
-  # This job enables auto-pass when only baml_language/ or typescript2/app-beps/ files are modified
   determine_changes:
     name: "Determine changes"
     runs-on: ubuntu-latest
     outputs:
       # Flag that is raised when runtime-related code is changed
-      # If false, we can skip all runtime tests since only baml_language/ or beps/ changed
       runtime: ${{ steps.check_runtime.outputs.changed }}
       skip_reason: ${{ steps.check_runtime.outputs.skip_reason }}
     steps:
@@ -58,7 +52,7 @@ jobs:
         run: |
           sha=$(git merge-base HEAD "origin/${BASE_REF}" 2>/dev/null || echo "")
           if [ -z "$sha" ]; then
-            # Fallback for workflow_dispatch or schedule
+            # Fallback for workflow_dispatch
             sha=$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)
           fi
           echo "sha=${sha}" >> "$GITHUB_OUTPUT"
@@ -68,9 +62,8 @@ jobs:
         env:
           MERGE_BASE: ${{ steps.merge_base.outputs.sha }}
         run: |
-          # For scheduled runs, workflow_dispatch, or pushes to canary, always run
-          if [[ "${{ github.event_name }}" == "schedule" ]] || \
-             [[ "${{ github.event_name }}" == "workflow_dispatch" ]] || \
+          # For workflow_dispatch or pushes to canary, always run
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]] || \
              [[ "${{ github.ref }}" == "refs/heads/canary" ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "skip_reason=" >> "$GITHUB_OUTPUT"
@@ -90,28 +83,14 @@ jobs:
           echo "Changed files:"
           echo "$CHANGED_FILES"
 
-          # Check if ALL changed files are in baml_language/ or typescript2/app-beps/ (auto-skip paths)
-          # If any file is outside these paths, we need to run the tests
           RUNTIME_CHANGED="false"
-          ONLY_BAML_LANGUAGE="true"
-          ONLY_BEPS="true"
 
           while IFS= read -r file; do
             # Skip empty lines
             [ -z "$file" ] && continue
 
-            # Check if file is in baml_language/
-            if [[ ! "$file" =~ ^baml_language/ ]]; then
-              ONLY_BAML_LANGUAGE="false"
-            fi
-
-            # Check if file is in typescript2/app-beps/
-            if [[ ! "$file" =~ ^typescript2/app-beps/ ]]; then
-              ONLY_BEPS="false"
-            fi
-
             # Check if file is in a path that requires runtime tests
-            # Runtime tests are needed for: engine/, typescript/, integ-tests/, .github/workflows/primary.yml
+            # Runtime tests are needed for: engine/, typescript/, integ-tests/, .github/workflows/primary.yml, .github/actions/
             if [[ "$file" =~ ^engine/ ]] || \
                [[ "$file" =~ ^integ-tests/ ]] || \
                [[ "$file" == ".github/workflows/primary.yml" ]] || \
@@ -124,13 +103,7 @@ jobs:
           # Determine skip reason
           SKIP_REASON=""
           if [[ "$RUNTIME_CHANGED" == "false" ]]; then
-            if [[ "$ONLY_BAML_LANGUAGE" == "true" ]]; then
-              SKIP_REASON="Only baml_language/ files changed - these are covered by CI - BAML Language workflow"
-            elif [[ "$ONLY_BEPS" == "true" ]]; then
-              SKIP_REASON="Only typescript2/app-beps/ files changed - these are covered by the TypeScript2 workflow"
-            else
-              SKIP_REASON="No runtime-related files changed (only baml_language/ or typescript2/app-beps/)"
-            fi
+            SKIP_REASON="No runtime-related files changed"
           fi
 
           echo "Runtime changed: $RUNTIME_CHANGED"
@@ -426,45 +399,6 @@ jobs:
         if: matrix.test-suite == 'python-integration'
         run: |
           cd integ-tests/python && ./run_tests.sh
-
-  # Build CLI for releases only
-  build-cli:
-    needs: determine_changes
-    if: github.event_name == 'release' && needs.determine_changes.outputs.runtime == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-          - os: macos-latest
-            target: x86_64-apple-darwin
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.os }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Tools
-        uses: ./.github/actions/setup-tools
-
-      - name: Setup Rust
-        uses: ./.github/actions/engine-setup-rust
-        with:
-          targets: ${{ matrix.target }}
-
-      - name: Setup Go
-        uses: ./.github/actions/setup-go
-
-      - name: Build CLI
-        run: cargo build --release --bin baml-cli --target ${{ matrix.target }}
-        working-directory: engine
-      - name: Upload CLI artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: baml-cli-${{ matrix.target }}
-          path: engine/target/release/baml-cli*
 
   # CI Failure Alert - Required status check using "skipped = success" pattern
   # See: https://devopsdirective.com/posts/2025/08/github-actions-required-checks-for-conditional-jobs/

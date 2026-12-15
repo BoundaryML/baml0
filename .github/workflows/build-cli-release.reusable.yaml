@@ -12,11 +12,6 @@ on:
         type: boolean
         default: true
         required: false
-  push:
-    branches:
-      - sam/mise-protoc-gen-go
-      - aaron/fix-windows
-      - aaron/fix-windows-cli-build
 env:
   MACOSX_DEPLOYMENT_TARGET: "10.13"
   # Turbo remote caching

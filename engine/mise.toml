@@ -1,5 +1,4 @@
-# Mise tasks for baml_language
-# Ordering between tasks is enforced by .pre-commit-config.yaml priorities, not here
+# Mise tasks for BAML v0 (engine/)
 
 [tasks.fmt]
 description = "Run cargo fmt"

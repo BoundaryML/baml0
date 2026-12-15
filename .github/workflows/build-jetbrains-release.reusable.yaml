@@ -13,9 +13,6 @@
 name: BAML Release - Build JetBrains
 on:
   workflow_call: {}
-  push:
-    branches:
-      - sam/jetbrains
 
 permissions:
   contents: read

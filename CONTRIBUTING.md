@@ -29,7 +29,7 @@ curl https://mise.run | sh   # install mise
 ./scripts/setup-dev.sh       # install Rust and everything else
 ```
 
-Rust changes go in the `baml_language/` workspace — run `cargo test --lib`
+Rust changes go in the `engine/` workspace — run `cargo test --lib`
 there before submitting, and format with:
 
 ```bash

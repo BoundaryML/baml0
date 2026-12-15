@@ -2,9 +2,6 @@ name: BAML Release - Build Python
 
 on:
   workflow_call: {}
-  push:
-    branches:
-      - sam/license-fix
 
 concurrency:
   # suffix is important to prevent a concurrency deadlock with the calling workflow
@@ -163,8 +160,8 @@ jobs:
           uv init --bare --python 3.10
           uv add pip-licenses-cli
           pwd
-          ls ../baml/engine/language_client_python/dist/
-          uv pip install $(ls ../baml/engine/language_client_python/dist/*.whl)
+          ls "$GITHUB_WORKSPACE/engine/language_client_python/dist/"
+          uv pip install "$GITHUB_WORKSPACE"/engine/language_client_python/dist/*.whl
           uv run pip-licenses | tee license-audit.log
 
           # Due to `set -e`, this will fail if no matches are found
