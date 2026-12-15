@@ -4,8 +4,6 @@ name: integ-tests
 on:
   workflow_call: {}
   workflow_dispatch: {}
-  push:
-    branches: [ sam/integ-tests-ci ]
 
 concurrency:
   # suffix is important to prevent a concurrency deadlock with the calling workflow

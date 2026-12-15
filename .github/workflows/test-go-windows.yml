@@ -11,8 +11,6 @@ on:
       - 'engine/language_client_cffi/**'
       - 'engine/baml-lib/**'
       - '.github/workflows/test-go-windows.yml'
-  push:
-    branches: [ hellovai/go-windows-support ]
   workflow_dispatch:
 
 jobs:

@@ -9,7 +9,4 @@ script = ""
 script = '''
 cd "$CODEX_WORKTREE_PATH"
 mise trust
-mise install
-cd baml_language
-mise trust
 mise install'''

@@ -6,8 +6,8 @@ This guide provides detailed instructions for setting up your BAML development e
 
 ```bash
 # Clone the repository
-git clone https://github.com/BoundaryML/baml.git
-cd baml
+git clone https://github.com/BoundaryML/baml0.git
+cd baml0
 
 mise trust
 pnpm setup-dev
@@ -63,9 +63,9 @@ mise upgrade
 mise trust
 ```
 
-### Rust workspace toolchains
+### Rust workspace toolchain
 
-The engine and BAML Language workspaces have independent Rust pins in `engine/rust-toolchain.toml` and `baml_language/rust-toolchain.toml`. Run commands that rely on rustup directory discovery from the appropriate workspace directory. Commands run from the repository root must select an explicit toolchain or use a setup action that provides one.
+The `engine/` workspace pins its Rust toolchain in `engine/rust-toolchain.toml`. Run commands that rely on rustup directory discovery from `engine/`. Commands run from the repository root must select an explicit toolchain or use a setup action that provides one.
 
 ## Manual Setup (Not Recommended)
 
@@ -169,33 +169,21 @@ cd integ-tests/python && uv run pytest
 cd integ-tests/ruby && rake test
 ```
 
-### Rust Workspace (`baml_language/`)
+### Rust Workspace (`engine/`)
 
-The compiler, engine, and LSP server live in the `baml_language/` Cargo
-workspace. Common commands (run from `baml_language/`):
+The BAML v0 compiler, runtime, generators, CLI, and LSP server live in the `engine/` Cargo
+workspace. Common commands (run from `engine/`):
 
 ```bash
-# Rust library tests (SDK harnesses need nextest's setup scripts)
-cargo build -p bridge_cffi  # Rust bridge tests load this local engine library
-cargo test --lib --workspace --exclude 'sdk_test_*'
-
-# SDK harnesses: generates fixtures and installs each language's dependencies
-cargo nextest run -p 'sdk_test_*'
-
-# Unit tests for one crate
-cargo test --lib -p bex_project
+# Rust unit tests
+cargo test --lib
 
 # Format with the repo's import style (fixes most lints)
 cargo fmt -- --config imports_granularity="Crate" --config group_imports="StdExternalCrate"
 
-# The LSP/runtime crates must also compile for the browser playground
-cargo check --target wasm32-unknown-unknown -p bridge_wasm
+# Check the browser playground WASM crate
+cargo check --target wasm32-unknown-unknown -p baml-schema-wasm
 ```
-
-Start with `baml_language/ARCHITECTURE.md` for the compiler pipeline and
-`baml_language/TEST_INSTRUCTIONS.md` for the snapshot-test workflow. Design
-documents for larger subsystems (e.g. the LSP server's locking and rebuild
-pipeline) live in `docs/design/`.
 
 ### Building
 

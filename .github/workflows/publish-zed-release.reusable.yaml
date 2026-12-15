@@ -5,9 +5,6 @@ on:
     secrets:
       SAM_BAML_ZED_GITHUB_TOKEN:
         required: true
-  push:
-    branches:
-      - sam/sandbox-flow
 
 permissions: {}
 
@@ -96,7 +93,7 @@ jobs:
 
           Automated sync of [engine/zed] ([workflow logs]).
 
-          [engine/zed]: https://github.com/BoundaryML/baml/tree/canary/engine/zed
+          [engine/zed]: https://github.com/BoundaryML/baml0/tree/canary/engine/zed
           [workflow logs]: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/
           EOF
           )"
@@ -111,7 +108,7 @@ jobs:
             --body "$(cat <<EOF
           Automated sync of [engine/zed] ([workflow logs]).
 
-          [engine/zed]: https://github.com/BoundaryML/baml/tree/canary/engine/zed
+          [engine/zed]: https://github.com/BoundaryML/baml0/tree/canary/engine/zed
           [workflow logs]: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/
           EOF
           )"

@@ -1,7 +1,7 @@
 name: "Setup mise"
 description: |
   Install mise and every tool pinned in mise.toml, sharing a single cache
-  scope across every baml_language workflow.
+  scope across workflows.
 
   Centralizing the action version + cache settings here means future bumps
   (e.g. when jdx/mise-action ships a new major, or when we want to bust
@@ -63,9 +63,8 @@ runs:
       with:
         fetch_from_github: false
         cache: ${{ inputs.cache }}
-        # Our own prefix (not the upstream default), shared across every
-        # baml_language workflow. Bump the trailing number to invalidate
-        # every consumer's cache at once.
+        # Our own prefix (not the upstream default), shared across workflows.
+        # Bump the trailing number to invalidate every consumer's cache at once.
         # v3 also prevents old caches from restoring mise 2025.10.13, which
         # cannot install the current Python layout or clang 22.1.7.
         cache_key_prefix: mise-baml3
