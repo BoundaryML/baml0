@@ -67,7 +67,7 @@ intellijPlatform {
         version = providers.gradleProperty("pluginVersion")
 
         // Use the BAML v0 README as the plugin's Marketplace description.
-        description = providers.fileContents(layout.projectDirectory.file("../README.v0.md")).asText.map(::markdownToHTML)
+        description = providers.fileContents(layout.projectDirectory.file("../README.md")).asText.map(::markdownToHTML)
 
         val changelog = project.changelog // local variable for configuration cache compatibility
         // Get the latest available change notes from the changelog file

@@ -318,7 +318,7 @@ jobs:
 
           echo "Copying files to staging directory"
           cp "${{ steps.paths.outputs.bin }}" "$staging_dir/"
-          cp README.v0.md "$staging_dir/README.md"
+          cp README.md "$staging_dir/README.md"
           find . -maxdepth 1 -name 'LICENSE*' -exec cp {} "$staging_dir/" \; || echo "LICENSE* files not found"
 
           echo "Creating archive: $archive_file"
@@ -365,7 +365,7 @@ jobs:
 
           echo "Copying files to staging directory"
           cp "${{ steps.paths.outputs.bin }}" "$staging_dir/"
-          cp README.v0.md "$staging_dir/README.md"
+          cp README.md "$staging_dir/README.md"
           find . -maxdepth 1 -name 'LICENSE*' -exec cp {} "$staging_dir/" \; || echo "LICENSE* files not found"
 
           echo "Creating archive: $archive_file"
