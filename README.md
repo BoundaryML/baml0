@@ -1,5 +1,5 @@
 > [!NOTE]
-> This repository is the archive for BAML v0 (active development lives at [BoundaryML/baml](https://github.com/BoundaryML/baml)); BAML team members should read [CONTRIBUTING.md](./CONTRIBUTING.md) for next steps on BAML v0.
+> This repository is the archive for BAML v0 (active development lives at [BoundaryML/baml](https://github.com/BoundaryML/baml)); BAML team members should read [RELEASING.md](./RELEASING.md) for next steps on BAML v0.
 
 <div align="center">
 <a href="https://boundaryml.com?utm_source=github" target="_blank" rel="noopener noreferrer">
