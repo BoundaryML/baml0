@@ -1,9 +1,5 @@
-> [!IMPORTANT]
-> **This repository (`BoundaryML/baml0`) is the archive of BAML v0 (`engine/`, `0.x` releases up to `0.226.x`).**
->
-> Active BAML v1 development, documentation, and issue tracking live at **[BoundaryML/baml](https://github.com/BoundaryML/baml)** and **[developer.boundaryml.com](https://developer.boundaryml.com)**.
->
-> Historical BAML v0 release artifacts and Go module tags (`0.x.y` / `v0.x.y`) continue to be served from `BoundaryML/baml` so existing v0 users are not disrupted.
+> [!NOTE]
+> This repository is the archive for BAML v0 (active development lives at [BoundaryML/baml](https://github.com/BoundaryML/baml)); BAML team members should read [RELEASING.md](./RELEASING.md) for next steps on BAML v0.
 
 <div align="center">
 <a href="https://boundaryml.com?utm_source=github" target="_blank" rel="noopener noreferrer">
@@ -22,15 +18,18 @@
 ## BAML v0: Basically a Made-up Language
 <h4>
 
-[BAML v1 (Active Repo)](https://github.com/BoundaryML/baml) | [Homepage](https://www.boundaryml.com/) | [Docs](https://developer.boundaryml.com/) | [Discord](https://discord.gg/BTNBeXGuaS)
+[Homepage](https://www.boundaryml.com/) | [BAML AI Chat](https://www.boundaryml.com/chat) | [Discord](https://discord.gg/BTNBeXGuaS)
+
+
 
 </h4>
+
 
 </div>
 
 BAML v0 is a simple prompting language for building reliable **AI workflows and agents**.
 
-BAML makes prompt engineering easy by turning it into _schema engineering_ — where you mostly focus on the models of your prompt — to get more reliable outputs.
+BAML makes prompt engineering easy by turning it into _schema engineering_ — where you mostly focus on the models of your prompt — to get more reliable outputs. 
 You don't need to write your whole app in BAML, only the prompts! You can wire-up your LLM Functions in any language of your choice!
 
 BAML comes with all batteries included — with full typesafety, streaming, retries, wide model support, even when they don't support native [tool-calling APIs](#enable-reliable-tool-calling-with-any-model)
@@ -215,12 +214,12 @@ As models get better, we'll continue expecting even more out of them. But what w
 |   |   |
 | - | - |
 | Do I need to write my whole app in BAML? | Nope, only the prompts! BAML translates definitions into the language of your choice! Python, TypeScript, Ruby and more. |
-| Where is active BAML development? | Active BAML v1 development lives in [BoundaryML/baml](https://github.com/BoundaryML/baml). This repository (`BoundaryML/baml0`) archives BAML v0 (`engine/`). |
+| Is BAML stable? | Yes, many companies use it in production! We ship updates weekly! |
 | Why a new language? | [Jump to section](#why-a-new-programming-language) |
 
 
 ## Contributing
-For active BAML v1 contributions, visit [BoundaryML/baml](https://github.com/BoundaryML/baml). For BAML v0 development setup, see [CONTRIBUTING.md](/CONTRIBUTING.md) and [README-DEV.md](/README-DEV.md).
+Checkout our [guide on getting started](/CONTRIBUTING.md)
 
 ## Citation
 
@@ -239,6 +238,8 @@ You can cite the BAML repo as follows:
 Made with ❤️ by Boundary
 
 HQ in Seattle, WA
+
+P.S. We're hiring for software engineers that love rust. [Email us](mailto:founders@boundaryml.com) or reach out on [discord](https://discord.gg/ENtBB6kkXH)!
 
 <div align="left" style="align-items: left;">
         <a href="#top">
